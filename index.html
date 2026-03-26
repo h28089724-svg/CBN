@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>SB앱</title>
+
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#f4f7f9" />
+
+    <link
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"
+        rel="stylesheet"
+    />
+
+    <style>
+        :root {
+            --bg: #eef3f6;
+            --surface: rgba(255, 255, 255, 0.92);
+            --surface-strong: #ffffff;
+            --line: #dce5ea;
+            --text: #22313f;
+            --sub: #6d7b88;
+            --primary: #f29a00;
+            --shadow: 0 18px 40px rgba(28, 44, 64, 0.10);
+            --shadow-soft: 0 10px 24px rgba(28, 44, 64, 0.07);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+            background: linear-gradient(180deg, #edf3f6 0%, #f5f8fa 45%, #eef3f6 100%);
+            color: var(--text);
+        }
+
+        body {
+            min-height: 100vh;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 10px 10px 16px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-xl);
+            min-height: 230px;
+            padding: 24px 16px 18px;
+            box-shadow: var(--shadow);
+            background:
+                linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.82)),
+                url("./images/sb1_1.png") center center / cover no-repeat;
+            border: 1px solid rgba(255, 255, 255, 0.75);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .brand-badge {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary) 0%, #ffb938 100%);
+            color: #ffffff;
+            font-size: 1.55rem;
+            font-weight: 800;
+            box-shadow: 0 10px 22px rgba(242, 154, 0, 0.28);
+        }
+
+        .brand-title {
+            margin: 14px 0 0;
+            font-size: 1.48rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text);
+        }
+
+        .brand-sub {
+            margin: 8px 0 0;
+            max-width: 540px;
+            font-size: 0.93rem;
+            line-height: 1.55;
+            color: var(--sub);
+            word-break: keep-all;
+        }
+
+        .icon-grid-section {
+            margin-top: 16px;
+            background: var(--surface);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(220, 229, 234, 0.95);
+            border-radius: 24px;
+            box-shadow: var(--shadow-soft);
+            padding: 14px 12px 18px;
+        }
+
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .icon-btn {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border: none;
+            background: transparent;
+            padding: 0;
+            cursor: pointer;
+            border-radius: 22px;
+            overflow: hidden;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+            min-width: 0;
+        }
+
+        .icon-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(31, 50, 72, 0.10);
+        }
+
+        .icon-btn:not(.disabled):hover .icon-img {
+            filter: invert(1) brightness(1.1);
+        }
+
+        .icon-btn:not(.disabled):hover .icon-title {
+            color: #ffffff;
+            text-shadow: none;
+        }
+
+        .icon-btn:active {
+            transform: scale(0.97);
+        }
+
+        .icon-btn.disabled {
+            filter: grayscale(100%) brightness(0.82);
+        }
+
+        .icon-btn.disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .icon-btn.disabled::after {
+            content: attr(data-status-label);
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            padding: 4px 7px;
+            border-radius: 8px;
+            background: rgba(34, 49, 63, 0.74);
+            color: #ffffff;
+            font-size: 0.64rem;
+            font-weight: 700;
+            line-height: 1;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .icon-img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            border-radius: 22px;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* [수정] 아이콘 12개 전체 글자 공통 적용 */
+        .icon-title {
+            position: absolute;
+            left: 50%;
+            bottom: 24px;
+            transform: translateX(-50%);
+            display: block;
+            width: 92%;
+            max-width: 92%;
+            text-align: center;
+            color: #000000;
+
+            /* [수정] 화면 폭이 커지면 글자도 함께 커지도록 반응형 값 강화 */
+            font-size: clamp(0.95rem, 2.2vw, 1.7rem);
+
+            /* [수정] 작은 화면에서도 읽히고 큰 화면에서도 선명하게 유지 */
+            font-weight: 700;
+            line-height: 1;
+
+            /* [수정] 항상 1줄 유지 */
+            white-space: nowrap;
+            word-break: keep-all;
+            overflow-wrap: normal;
+
+            /* [수정] 넘치면 ... 처리 */
+            overflow: hidden;
+            text-overflow: ellipsis;
+
+            letter-spacing: -0.05em;
+            text-shadow:
+                0 1px 2px rgba(0,0,0,0.52),
+                0 0 4px rgba(0,0,0,0.38);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .bottom-nav {
+            position: sticky;
+            bottom: 0;
+            margin-top: auto;
+            padding-top: 16px;
+        }
+
+        .bottom-nav-inner {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid #dce4e9;
+            border-radius: 22px;
+            box-shadow: var(--shadow-soft);
+            padding: 10px;
+        }
+
+        .nav-btn {
+            position: relative;
+            border: none;
+            background: transparent;
+            min-height: 58px;
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            color: #7f8d99;
+            transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease, filter 0.18s ease;
+            font-family: inherit;
+            min-width: 0;
+        }
+
+        .nav-btn.active {
+            background: #fff4dc;
+            color: #a76a00;
+            font-weight: 700;
+        }
+
+        .nav-btn:active {
+            transform: scale(0.97);
+        }
+
+        .nav-btn.disabled {
+            filter: grayscale(100%) brightness(0.88);
+        }
+
+        .nav-btn.disabled::after {
+            content: attr(data-status-label);
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            padding: 3px 6px;
+            border-radius: 8px;
+            background: rgba(34, 49, 63, 0.75);
+            color: #ffffff;
+            font-size: 0.58rem;
+            font-weight: 700;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .nav-icon {
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        /* [유지] 하단 네비 글자 항상 1줄 */
+        .nav-label {
+            display: block;
+            max-width: 100%;
+            font-size: clamp(0.95rem, 2.6vw, 2rem);
+            line-height: 1.1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        @media (max-width: 700px) {
+            .icon-grid {
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .app-shell {
+                padding: 10px 10px 16px;
+            }
+
+            .hero {
+                min-height: 210px;
+                padding: 22px 14px 16px;
+                border-radius: 22px;
+            }
+
+            .brand-badge {
+                width: 240px;
+                height: 64px;
+                border-radius: 18px;
+                font-size: 2rem;
+                font-style: italic;
+            }
+
+            .brand-title {
+                font-size: 1.24rem;
+            }
+
+            .brand-sub {
+                font-size: 0.87rem;
+            }
+
+            .icon-grid-section {
+                border-radius: 20px;
+                padding: 12px 10px 16px;
+            }
+
+            .icon-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .icon-btn,
+            .icon-img {
+                border-radius: 18px;
+            }
+
+            /* [수정] 모바일에서도 장치 폭이 커지면 글자도 커지도록 반응형 강화 */
+            .icon-title {
+                bottom: 18px;
+                width: 94%;
+                max-width: 94%;
+
+                /* [수정] 모바일에서도 화면 폭에 따라 크기가 더 자연스럽게 변함 */
+                font-size: clamp(0.78rem, 3.6vw, 1.28rem);
+
+                font-weight: 700;
+                line-height: 1;
+                white-space: nowrap;
+                word-break: keep-all;
+                overflow-wrap: normal;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                letter-spacing: -0.07em;
+            }
+
+            .bottom-nav-inner {
+                gap: 6px;
+                padding: 8px;
+                border-radius: 18px;
+            }
+
+            .nav-btn {
+                min-height: 54px;
+                min-width: 0;
+            }
+
+            .nav-label {
+                font-size: 0.68rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <header class="hero" aria-label="앱 시작 화면">
+            <div class="hero-content">
+                <div class="brand-badge" aria-hidden="true">CBN</div>
+                <h1 class="brand-title">Speed & Simple Data Search</h1>
+                <p class="brand-sub">
+                    아이콘을 선택하여 검색 화면으로 이동하세요.
+                </p>
+            </div>
+        </header>
+
+        <section class="icon-grid-section" aria-label="앱 아이콘 목록">
+            <div class="icon-grid">
+                <button id="btn-chain-sprocket" class="icon-btn" type="button" onclick="handleMenuClick('chainSprocket')" aria-label="체인&스프라켓 검색 열기">
+                    <img class="icon-img" src="./icon/chain-sprocket.png" alt="체인&스프라켓" />
+                    <div class="icon-title">체인&스프라켓</div>
+                </button>
+
+                <button id="btn-bearing" class="icon-btn" type="button" onclick="handleMenuClick('bearing')" aria-label="베어링 열기">
+                    <img class="icon-img" src="./icon/bearing.png" alt="베어링" />
+                    <div class="icon-title">베어링</div>
+                </button>
+
+                <button id="btn-motor" class="icon-btn" type="button" onclick="handleMenuClick('motor')" aria-label="모터 열기">
+                    <img class="icon-img" src="./icon/motor.png" alt="모터" />
+                    <div class="icon-title">모터</div>
+                </button>
+
+                <button id="btn-cylinder" class="icon-btn" type="button" onclick="handleMenuClick('cylinder')" aria-label="유압 & 공압 열기">
+                    <img class="icon-img" src="./icon/cylinder.png" alt="유압 & 공압" />
+                    <div class="icon-title">유압 & 공압</div>
+                </button>
+
+                <button id="btn-beam-channel" class="icon-btn" type="button" onclick="handleMenuClick('beamChannel')" aria-label="H빔 & C채널 열기">
+                    <img class="icon-img" src="./icon/beam-channel.png" alt="H빔 & C채널" />
+                    <div class="icon-title">H빔 & C채널</div>
+                </button>
+
+                <button id="btn-caster-foot" class="icon-btn" type="button" onclick="handleMenuClick('casterFoot')" aria-label="케스터 & 조절좌 열기">
+                    <img class="icon-img" src="./icon/caster-foot.png" alt="케스터 & 조절좌" />
+                    <div class="icon-title">케스터 & 조절좌</div>
+                </button>
+
+                <button id="btn-gear-pulley" class="icon-btn" type="button" onclick="handleMenuClick('gearPulley')" aria-label="기어 및 브이풀리 열기">
+                    <img class="icon-img" src="./icon/gear-vpulley.png" alt="기어& V벨트" />
+                    <div class="icon-title">기어& V벨트</div>
+                </button>
+
+                <button id="btn-timing-pulley-belt" class="icon-btn" type="button" onclick="handleMenuClick('timingPulleyBelt')" aria-label="T풀리 & 벨트">
+                    <img class="icon-img" src="./icon/timing-pulley-belt.png" alt="T풀리 & 벨트" />
+                    <div class="icon-title">T풀리 & 벨트</div>
+                </button>
+
+                <button id="btn-profile-pipe" class="icon-btn" type="button" onclick="handleMenuClick('profilePipe')" aria-label="프로파일 & 형강 열기">
+                    <img class="icon-img" src="./icon/profile-pipe.png" alt="프로파일 & 형강" />
+                    <div class="icon-title">프로파일 & 형강</div>
+                </button>
+
+                <button id="btn-lm-guide" class="icon-btn" type="button" onclick="handleMenuClick('lmGuide')" aria-label="LM가이드 & 볼부시 열기">
+                    <img class="icon-img" src="./icon/lm-guide-ballbush.png" alt="LM가이드 & 볼부시" />
+                    <div class="icon-title">LM가이드 & 볼부시</div>
+                </button>
+
+                <button id="btn-electronic-parts" class="icon-btn" type="button" onclick="handleMenuClick('electronicParts')" aria-label="전기&제어부품 열기">
+                    <img class="icon-img" src="./icon/electronic-parts.png" alt="전기&제어부품" />
+                    <div class="icon-title">전기&제어부품</div>
+                </button>
+
+                <button id="btn-plc-servo" class="icon-btn" type="button" onclick="handleMenuClick('plcServo')" aria-label="PLC & 서보 열기">
+                    <img class="icon-img" src="./icon/plc-servo.png" alt="PLC & 서보" />
+                    <div class="icon-title">PLC & 서보</div>
+                </button>
+            </div>
+        </section>
+
+        <nav class="bottom-nav" aria-label="하단 메뉴">
+            <div class="bottom-nav-inner">
+                <button class="nav-btn active" type="button" aria-current="page">
+                    <div class="nav-icon" aria-hidden="true">⌂</div>
+                    <div class="nav-label">홈</div>
+                </button>
+
+                <button id="nav-search" class="nav-btn disabled" type="button" onclick="handleMenuClick('search')" data-status-label="준비중">
+                    <div class="nav-icon" aria-hidden="true">⌕</div>
+                    <div class="nav-label">검색</div>
+                </button>
+
+                <button id="nav-favorites" class="nav-btn disabled" type="button" onclick="handleMenuClick('favorites')" data-status-label="준비중">
+                    <div class="nav-icon" aria-hidden="true">★</div>
+                    <div class="nav-label">즐겨찾기</div>
+                </button>
+
+                <button id="nav-change-bracket" class="nav-btn" type="button" onclick="changeBracket()">
+                    <div class="nav-icon" aria-hidden="true">☰</div>
+                    <div class="nav-label">CHANGE BRACKET</div>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("./sw.js")
+                .then(() => console.log("오프라인 모드 준비 완료"))
+                .catch((err) => console.log("오프라인 모드 오류:", err));
+        }
+
+        const menuConfig = {
+            chainSprocket: {
+                buttonId: "btn-chain-sprocket",
+                status: "enabled",
+                action: () => {
+                    window.location.href = "./HTML/chain.html";
+                }
+            },
+            bearing: {
+                buttonId: "btn-bearing",
+                status: "preparing",
+                statusLabel: "준비중"
+            },
+            motor: {
+                buttonId: "btn-motor",
+                status: "preparing",
+                statusLabel: "준비중"
+            },
+            cylinder: {
+                buttonId: "btn-cylinder",
+                status: "preparing",
+                statusLabel: "준비중"
+            },
+            beamChannel: {
+                buttonId: "btn-beam-channel",
+                status: "preparing",
+                statusLabel: "준비중"
+            },
+            casterFoot: {
+                buttonId: "btn-caster-foot",
+                status: "preparing",
+                statusLabel: "준비중"
+            },
+            gearPulley: {
+                buttonId: "btn-gear-pulley",
+                status: "preparing",
+                statusLabel: "준비중"
+            },
+            timingPulleyBelt: {
+                buttonId: "btn-timing-pulley-belt",
+                status: "preparing",
+                statusLabel: "준비중"
+            },
+            profilePipe: {
+                buttonId: "btn-profile-pipe",
+                status: "preparing",
+                statusLabel: "준비중"
+            },
+            lmGuide: {
+                buttonId: "btn-lm-guide",
+                status: "preparing",
+                statusLabel: "준비중"
+            },
+            electronicParts: {
+                buttonId: "btn-electronic-parts",
+                status: "preparing",
+                statusLabel: "준비중"
+            },
+            plcServo: {
+                buttonId: "btn-plc-servo",
+                status: "preparing",
+                statusLabel: "준비중"
+            },
+            search: {
+                status: "preparing"
+            },
+            favorites: {
+                status: "preparing"
+            }
+        };
+
+        function getBlockedMessage(status) {
+            if (status === "membership") {
+                return "가입또는 약정후 사용하세요";
+            }
+            return "준비중";
+        }
+
+        function applyDisabledStyle(button, label) {
+            button.classList.add("disabled");
+            if (label) {
+                button.setAttribute("data-status-label", label);
+            }
+        }
+
+        function initializeMenuState() {
+            Object.values(menuConfig).forEach((item) => {
+                if (!item.buttonId) return;
+
+                const button = document.getElementById(item.buttonId);
+                if (!button) return;
+
+                if (item.status !== "enabled") {
+                    applyDisabledStyle(button, item.statusLabel || "준비중");
+                }
+            });
+        }
+
+        function handleMenuClick(menuKey) {
+            const menu = menuConfig[menuKey];
+            if (!menu) return;
+
+            if (menu.status === "enabled") {
+                if (typeof menu.action === "function") {
+                    menu.action();
+                }
+                return;
+            }
+
+            alert(getBlockedMessage(menu.status));
+        }
+
+        function changeBracket() {
+            const currentPath = window.location.pathname.toLowerCase();
+
+            if (currentPath.includes("chain.html")) {
+                window.location.href = "./HTML/sprocket.html";
+            } else if (currentPath.includes("sprocket.html")) {
+                window.location.href = "./HTML/chain.html";
+            } else {
+                window.location.href = "./HTML/sprocket.html";
+            }
+        }
+
+        initializeMenuState();
+    </script>
+</body>
+</html>
