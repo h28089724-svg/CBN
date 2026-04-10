@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>체인 검색</title>
-    
+    <title>RS 표준 체인 검색</title>
+
     <link rel="manifest" href="../manifest.json">
-    <meta name="theme-color" content="#f5f7fa">
-    
+    <!-- [수정] 상단 전체 톤을 더 짙은 블루 계열로 변경 -->
+    <meta name="theme-color" content="#c3daf1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
     <script>
@@ -15,12 +15,11 @@
 
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('../sw.js')
-            .then(() => console.log('오프라인 모드 준비 완료'))
-            .catch(err => console.log('오프라인 모드 오류:', err));
+                .then(() => console.log('오프라인 모드 준비 완료'))
+                .catch(err => console.log('오프라인 모드 오류:', err));
         }
     </script>
 
-    <!-- 경로 수정: HTML 폴더 기준에서 상위 폴더의 data_chain 사용 -->
     <script src="../data_chain/data_rs25.js"></script>
     <script src="../data_chain/data_rs35.js"></script>
     <script src="../data_chain/data_rs40.js"></script>
@@ -37,66 +36,67 @@
 
     <style>
         :root {
-            --primary-bg: #f5f7fa;
-            --card-bg: #ffffff;
-            --header-bg: #ffffff;
-            --accent-color: #2196f3;
-            --input-bg: #ffffff;
-            --text-main: #2c3e50;
-            --text-dim: #7f8c8d;
-            --border-color: #dcdfe6;
+            /* [수정] 상단 전체를 기존보다 훨씬 짙은 블루톤으로 통일 */
+            --primary-bg: #d6e7f8; /* 버튼배경색 */
+            --card-bg: transparent;
+            --header-bg: #60abf6;
+            --accent-color: #2f7cc7; /* 타이틀배경색 */
+            --input-bg: rgba(255,255,255,0.28);
+            --text-main: #003665;
+            --text-dim: #56718a;
+            --border-color: rgba(45, 99, 155, 0.16);
             --btn-text: #ffffff;
-            --nav-bg: rgba(255,255,255,0.95);
-            --nav-border: #dce4e9;
+            --nav-bg: rgba(255,255,255,0.95);/* 최하단부 버튼의색 */
+            --nav-border: #e9dcdc;/* 최하단부 버튼의 가장자리 색 */
             --nav-shadow: 0 10px 24px rgba(28, 44, 64, 0.07);
         }
 
-        body { 
+        /* [수정] 전체 글꼴 유지 */
+        html, body, button, input, select, textarea, div, span, p, label, li, a, th, td {
+            font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+        }
+
+        body {
             margin: 0;
             padding: 0;
-            background-color: var(--primary-bg); 
-            color: var(--text-main); 
-            font-family: 'Pretendard', sans-serif; 
+            background-color: var(--primary-bg);
+            color: var(--text-main);
             overflow-x: hidden;
-            transition: all 0.4s ease; 
+            transition: all 0.4s ease;
         }
 
         .header {
             display: grid;
             grid-template-columns: 50px 1fr 50px;
             align-items: center;
-            padding: 6px 15px; 
-            background: var(--header-bg); 
-            border-bottom: 2px solid var(--accent-color);
+            padding: 6px 15px;
+            background: var(--header-bg);
+            /* [수정] 상단도 같은 색면처럼 보이도록 경계 약화 */
+            border-bottom: 1px solid rgba(47, 124, 199, 0.16);
             position: sticky;
             top: 0;
             z-index: 100;
-            /* [수정] 제목 박스가 자연스럽게 들어가도록 헤더 높이 소폭 확대 */
             min-height: 64px;
             box-sizing: border-box;
         }
 
         .logo {
-            /* [수정] 제목 글자를 1.5배 확대하고 둥근 박스 안에 배치 */
             justify-self: center;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             padding: 8px 18px;
             border-radius: 16px;
-            font-weight: 800;
-            font-size: 1.575rem; /* 1.05rem × 1.5 */
-            line-height: 1.1;
-            color: #0d6fd1;
+            font-weight: 500;/* 상단 타이틀 글자의 두꼐 */
+            font-size: 1.5rem;
+            line-height: 1.7; /* 상단 타이틀영역의 상하폭 */
+            color: #0d67b5; /* 상단 타이틀의 글자색 */
             text-align: center;
-            letter-spacing: -0.02em;
-
-            /* [수정] 현재 배경보다 더 짙은 톤의 박스 색상 */
-            background: linear-gradient(180deg, #d9ecff 0%, #c6e0fb 100%);
-
-            /* [수정] 가장자리에서 약간의 간격감이 느껴지도록 테두리와 미세 그림자 추가 */
-            border: 1px solid #8cbbe8;
-            box-shadow: inset 0 0 0 2px rgba(255,255,255,0.55), 0 3px 10px rgba(33, 150, 243, 0.12);
+            letter-spacing: 0.02em;
+            /* [수정] 로고 박스도 주변 톤과 어울리게 조금 짙게 조정 */
+            background: linear-gradient(180deg, #b6d2ee 0%, #a8caeb 100%);/* 상단 타이틀의 글자배경색 그라데이션 */
+            border: 1px solid rgba(69, 123, 181, 0.28);/* 상단 타이틀사각테두리 */
+            box-shadow: inset 0 0 0 2px rgba(255,255,255,0.32), 0 3px 10px rgba(33, 150, 243, 0.10);
         }
 
         .menu-btn {
@@ -106,6 +106,7 @@
             justify-content: flex-start;
             align-items: center;
             min-height: 40px;
+            color: #fcfeff;/* 햄버거버튼 */
         }
 
         .side-menu {
@@ -114,7 +115,7 @@
             left: -280px;
             width: 280px;
             height: 100%;
-            background: #ffffff;
+            background: #d2e4f5;
             box-shadow: 5px 0 15px rgba(0,0,0,0.1);
             transition: 0.3s ease;
             z-index: 200;
@@ -129,17 +130,23 @@
             right: 15px;
             font-size: 1.3rem;
             cursor: pointer;
+            color: #2d628f;
         }
 
         .side-menu ul {
             list-style: none;
             padding: 0;
+            margin: 0;
         }
 
         .side-menu ul li {
             padding: 12px 25px;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid rgba(47, 124, 199, 0.10);
             cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            color: #234865;
         }
 
         .overlay {
@@ -159,14 +166,18 @@
             max-width: 600px;
             margin: 0 auto;
             padding: 10px 15px 110px;
+            /* [수정] 상단 영역 전체가 한 가지 색으로 이어져 보이도록 */
+            background: transparent;
         }
 
-        .search-card { 
-            background: var(--card-bg); 
-            padding: 15px 20px;
-            border-radius: 12px; 
-            margin-bottom: 15px; 
-            border: 1px solid var(--border-color);
+        .search-card {
+            /* [수정] 흰색 큰 사각 카드 제거 */
+            background: transparent;
+            padding: 12px 0 8px;
+            border-radius: 0;
+            margin-bottom: 10px;
+            border: none;
+            box-shadow: none;
         }
 
         .input-group { margin-bottom: 10px; }
@@ -175,63 +186,42 @@
             display: block;
             margin-bottom: 5px;
             color: var(--accent-color);
-            font-size: 0.8rem;
-            font-weight: bold;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
         }
 
-        select, input { 
+        select, input {
             width: 100%;
             padding: 10px;
-            border-radius: 8px; 
-            border: 1px solid var(--border-color); 
-            background: var(--input-bg); 
+            border-radius: 8px;
+            border: 1px solid rgba(47, 124, 199, 0.14);
+            background: var(--input-bg);
             font-size: 0.95rem;
             box-sizing: border-box;
-            outline: none; 
-        }
-
-        .btn-row {
-            display: flex;
-            gap: 10px;
-            margin-top: 5px;
-        }
-        
-        button { 
-            flex: 1; 
-            padding: 10px;
-            border-radius: 8px; 
-            font-size: 0.9rem;
-            cursor: pointer; 
-            border: 1px solid var(--accent-color); 
-            background: #fff;
-        }
-
-        .search-btn {
-            background: transparent;
-            color: var(--accent-color);
-            font-weight: bold;
-            flex: 2;
-        }
-
-        .reset-btn {
-            border-color: #95a5a6;
-            color: #95a5a6;
+            outline: none;
+            color: #1f3a54;
         }
 
         .result-area {
-            margin-top: 10px;
+            margin-top: 8px;
             width: 100%;
             overflow-x: hidden;
+            /* [수정] 결과영역도 흰 카드처럼 보이지 않게 */
+            background: transparent;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
+            /* [수정] 결과표는 흰 카드 대신 연한 반투명 블루톤 */
+            background: rgba(255,255,255,0.22);
+            border: 1px solid rgba(47, 124, 199, 0.14);
             table-layout: fixed;
+            border-radius: 12px;
+            overflow: hidden;
         }
-        
+
         th:nth-child(1), td:nth-child(1) { width: 22%; }
         th:nth-child(2), td:nth-child(2) { width: 14%; }
         th:nth-child(3), td:nth-child(3) { width: 14%; }
@@ -239,17 +229,21 @@
         th:nth-child(5), td:nth-child(5) { width: 30%; }
 
         th {
-            background: rgba(0,0,0,0.03);
+            background: rgba(47, 124, 199, 0.08);
             padding: 8px 2px;
-            font-size: 0.7rem;
-            font-weight: bold;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            color: #21486a;
         }
 
         td {
             padding: 10px 2px;
-            border-bottom: 1px solid var(--border-color);
+            border-bottom: 1px solid rgba(47, 124, 199, 0.08);
             text-align: center;
             font-size: 0.8rem;
+            letter-spacing: 0.01em;
+            color: #203a54;
         }
 
         .file-group {
@@ -263,71 +257,51 @@
             width: 40px;
             border-radius: 4px;
             font-size: 0.65rem;
-            font-weight: bold;
+            font-weight: 600;
             color: white;
             text-decoration: none;
             text-align: center;
+            letter-spacing: 0.02em;
         }
 
         .pdf-btn { background: #3498db; }
         .dwg-btn { background: #e74c3c; }
-        
-        /* [수정] 안내문구를 제거하고 빈 상태 배경이미지를 표시하기 위한 영역 */
+
+        /* [수정] 안내영역/배경영역도 하나의 톤 위에 자연스럽게 보이도록 */
         .placeholder-text {
-            position: relative;
             text-align: center;
-            padding: 30px 20px;
+            padding: 24px 16px;
             color: var(--text-dim);
-            min-height: 260px;
+            min-height: 80px;
             display: flex;
-            flex-direction: column;
+            align-items: center;
             justify-content: center;
             font-size: 0.9rem;
             border-radius: 12px;
-            overflow: hidden;
-            background-color: transparent;
-        }
-
-        /* [수정] RS50_IMAGE.png를 50% 투명도 느낌으로 배경에 표시 */
-        .placeholder-text::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image: url("../download/PDF/RS50_IMAGE.png");
-            background-repeat: no-repeat;
-            background-position: center center;
-            background-size: contain;
-            opacity: 0.5;
-            pointer-events: none;
-        }
-
-        /* [수정] 내부 요소가 있으면 배경보다 위로 표시 */
-        .placeholder-text > * {
-            position: relative;
-            z-index: 1;
+            background: rgba(255,255,255,0.10);
+            border: 1px dashed rgba(47, 124, 199, 0.10);
+            letter-spacing: 0.01em;
+            line-height: 1.45;
         }
 
         .usage-info {
             text-align: right;
             margin-top: 8px;
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             color: var(--text-dim);
+            letter-spacing: 0.01em;
         }
 
-        /* [수정] 메인 인덱스의 CBN 배너를 검색화면 하단에 넣기 위한 배너 영역 */
+        /* [복구] 하단 CBN 배너는 유지 */
         .bottom-brand-banner {
             margin: 18px 0 6px;
-
-            /* [수정] 배너 배경을 전체 배경색과 동일하게 변경 */
             background: var(--primary-bg);
-
             border: 1px solid #dfe7ee;
             border-radius: 20px;
             padding: 14px 14px 12px;
             box-shadow: 0 10px 24px rgba(28, 44, 64, 0.06);
         }
 
-        /* [수정] 상하폭을 줄인 납작한 CBN 바 */
         .bottom-brand-badge {
             width: 100%;
             max-width: 330px;
@@ -340,22 +314,22 @@
             background: linear-gradient(135deg, #f29a00 0%, #ffbe3d 100%);
             color: #ffffff;
             font-size: 1.7rem;
-            font-weight: 800;
+            font-weight: 700;
             font-style: italic;
-            letter-spacing: -0.03em;
+            letter-spacing: 0.02em;
             box-shadow: 0 10px 22px rgba(242, 154, 0, 0.22);
         }
 
-        /* [수정] 배너 제목 */
         .bottom-brand-title {
             margin: 0 0 12px;
             text-align: center;
             font-size: 0.98rem;
-            font-weight: 800;
+            font-weight: 700;
             color: #22313f;
-            letter-spacing: -0.03em;
+            letter-spacing: 0.01em;
         }
 
+        /* [복구] 맨 아래 네비게이션 유지 */
         .bottom-nav {
             position: fixed;
             left: 0;
@@ -393,14 +367,13 @@
             cursor: pointer;
             color: #7f8d99;
             transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
-            font-family: inherit;
             padding: 0;
         }
 
         .nav-btn.active {
             background: #eaf4ff;
             color: #0d6fd1;
-            font-weight: 700;
+            font-weight: 600;
         }
 
         .nav-btn:active {
@@ -414,7 +387,217 @@
 
         .nav-label {
             font-size: 0.75rem;
-            line-height: 1.2;
+            line-height: 1.25;
+            letter-spacing: 0.01em;
+            font-weight: 600;
+        }
+
+        /* [유지] 버튼 구역 배경 이미지 유지 */
+        .chain-grid-zone {
+            position: relative;
+            margin-top: 10px;
+            padding: 16px;
+            border-radius: 18px;
+            overflow: hidden;
+            /* [수정] 버튼영역 주변도 같은 블루면으로 통일 */
+            background-color: rgba(255,255,255,0.06);
+            border: 1px solid rgba(47, 124, 199, 0.10);
+        }
+
+        .chain-grid-zone::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("../download/PDF/RS50_IMAGE.png");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: contain;
+            opacity: 0.18;
+            pointer-events: none;
+        }
+
+        .chain-grid-zone > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .chain-type-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .chain-type-btn {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            padding: 0;
+            cursor: pointer;
+            background: #ffffff;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.10);
+            transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.2s ease, filter 0.2s ease;
+        }
+
+        .chain-type-btn:active {
+            transform: scale(0.98);
+        }
+
+        .chain-type-btn.selected {
+            box-shadow:
+                0 0 0 3px #4da3ff,
+                0 10px 18px rgba(33,150,243,0.20);
+        }
+
+        .chain-type-grid.popup-active .chain-type-btn:not(.selected) {
+            opacity: 0.23;
+            filter: grayscale(0.25);
+        }
+
+        .chain-type-thumb {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+
+        .chain-type-name {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 8px 6px 10px;
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #ffffff;
+            letter-spacing: 0.05em;
+            line-height: 1.22;
+            background: linear-gradient(to top, rgba(0,0,0,0.62), rgba(0,0,0,0.18), rgba(0,0,0,0));
+            text-shadow: 0 1px 3px rgba(0,0,0,0.55);
+            pointer-events: none;
+        }
+
+        .chain-type-btn.empty-slot {
+            background:
+                repeating-linear-gradient(
+                    135deg,
+                    #eef2f6,
+                    #eef2f6 10px,
+                    #e4eaf1 10px,
+                    #e4eaf1 20px
+                );
+            border: 1px dashed #c5d0dc;
+            box-shadow: none;
+            cursor: default;
+        }
+
+        .chain-type-btn.empty-slot::after {
+            content: "준비중";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #7e8b98;
+            letter-spacing: 0.04em;
+            line-height: 1.3;
+        }
+
+        .chain-popup-overlay {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(16, 24, 32, 0.42);
+            z-index: 400;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .chain-popup-overlay.active {
+            display: flex;
+        }
+
+        .chain-popup-card {
+            position: relative;
+            width: min(78vw, 420px);
+            aspect-ratio: 1 / 1;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 24px 48px rgba(0,0,0,0.28);
+            cursor: pointer;
+            transform: scale(1);
+            animation: popupZoomIn 0.18s ease-out;
+            background: #fff;
+        }
+
+        @keyframes popupZoomIn {
+            from {
+                transform: scale(0.82);
+                opacity: 0.4;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .chain-popup-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .chain-popup-name {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 52px;
+            padding: 0 16px;
+            text-align: center;
+            font-size: 2.4rem;
+            font-weight: 500;
+            line-height: 1.1;
+            color: #fff;
+            letter-spacing: 0.06em;
+            text-shadow:
+                0 2px 6px rgba(0,0,0,0.55),
+                0 0 12px rgba(0,0,0,0.28);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .chain-popup-card::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 40%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.28), rgba(0,0,0,0));
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .chain-popup-hint {
+            position: absolute;
+            left: 50%;
+            bottom: -34px;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+            letter-spacing: 0.02em;
         }
 
         @media (max-width: 560px) {
@@ -424,7 +607,6 @@
             }
 
             .logo {
-                /* [수정] 모바일에서도 비율 유지하되 과도하게 커지지 않도록 조정 */
                 font-size: 1.35rem;
                 padding: 7px 14px;
                 border-radius: 14px;
@@ -434,12 +616,6 @@
                 padding: 10px 12px 108px;
             }
 
-            /* [수정] 모바일에서도 이미지가 너무 작지 않게 빈영역 높이 유지 */
-            .placeholder-text {
-                min-height: 220px;
-            }
-
-            /* [수정] 모바일에서도 납작한 배너 유지 */
             .bottom-brand-banner {
                 margin-top: 16px;
                 padding: 12px 12px 10px;
@@ -475,13 +651,53 @@
             .nav-label {
                 font-size: 0.72rem;
             }
+
+            .chain-grid-zone {
+                padding: 12px;
+                border-radius: 16px;
+            }
+
+            .chain-type-grid {
+                gap: 10px;
+            }
+
+            .chain-type-btn {
+                border-radius: 16px;
+            }
+
+            .chain-type-name {
+                font-size: 0.72rem;
+                padding: 7px 4px 8px;
+                font-weight: 500;
+                letter-spacing: 0.05em;
+                line-height: 1.22;
+            }
+
+            .chain-popup-card {
+                width: min(84vw, 360px);
+                border-radius: 24px;
+            }
+
+            .chain-popup-name {
+                bottom: 42px;
+                padding: 0 12px;
+                font-size: 1.9rem;
+                font-weight: 500;
+                line-height: 1.12;
+                letter-spacing: 0.05em;
+            }
+
+            .chain-popup-hint {
+                font-size: 0.76rem;
+                bottom: -30px;
+            }
         }
     </style>
 </head>
 <body>
     <div class="header">
         <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
-        <div id="mainLogo" class="logo">체인 검색</div>
+        <div id="mainLogo" class="logo">RS 표준 체인 검색</div>
         <div></div>
     </div>
 
@@ -496,39 +712,36 @@
 
     <div class="container">
         <div id="searchSection" class="search-card">
-            <div class="input-group">
-                <label>형번 선택 (MODEL)</label>
-                <select id="searchModel"><option value="">형번을 선택하세요</option></select>
+            <div class="chain-grid-zone">
+                <div id="chainTypeGrid" class="chain-type-grid"></div>
             </div>
-            <div class="input-group">
-                <label>잇수 입력 (NT)</label>
-                <input type="number" id="searchNt" placeholder="잇수">
-            </div>
-            <div class="input-group">
-                <label>외경 입력 (OD)</label>
-                <input type="number" id="searchOd" placeholder="외경">
-            </div>
-            <div class="input-group">
-                <label>피치원 지름 (PCD)</label>
-                <input type="text" id="searchPcd" placeholder="PCD">
-            </div>
-            <div class="btn-row">
-                <button class="reset-btn" onclick="clearFields()">초기화</button>
-                <button class="search-btn" onclick="performSearch()">검색하기</button>
-            </div>
+
+            <select id="searchModel" style="display:none;">
+                <option value="">모델 선택</option>
+            </select>
+            <input type="hidden" id="searchNt">
+            <input type="hidden" id="searchOd">
+            <input type="hidden" id="searchPcd">
+
             <div id="usageCounter" class="usage-info">남은 횟수: 확인 중...</div>
         </div>
 
         <div id="resultArea" class="result-area">
-            <!-- [수정] 기존 안내문구 삭제, 배경 이미지만 보이도록 빈 placeholder 유지 -->
-            <div class="placeholder-text"></div>
+            <div class="placeholder-text">버튼을 선택하면 체인 종류를 확인할 수 있습니다.</div>
         </div>
 
-        <!-- [수정] 제목을 로고 위로 이동 -->
         <section class="bottom-brand-banner" aria-label="CBN 안내 배너">
             <div class="bottom-brand-title">Speed &amp; Simple Data Search</div>
             <div class="bottom-brand-badge" aria-hidden="true">CBN</div>
         </section>
+    </div>
+
+    <div id="chainPopupOverlay" class="chain-popup-overlay">
+        <div id="chainPopupCard" class="chain-popup-card" role="button" tabindex="0" aria-label="체인 상세화면으로 이동">
+            <img id="chainPopupImg" class="chain-popup-img" src="" alt="">
+            <div id="chainPopupName" class="chain-popup-name"></div>
+            <div class="chain-popup-hint">팝업을 누르면 상세 검색/사양 화면으로 이동</div>
+        </div>
     </div>
 
     <nav class="bottom-nav" aria-label="하단 메뉴">
@@ -556,6 +769,36 @@
     </nav>
 
     <script>
+        const chainTypeButtons = [
+            { name: '1LA1', img: '1LA1.png' },
+            { name: '1LAA1', img: '1LAA1.png' },
+            { name: '1LEP', img: '1LEP.png' },
+            { name: '1LK1', img: '1LK1.png' },
+            { name: '1LKK1', img: '1LKK1.png' },
+            { name: '1LSA1', img: '1LSA1.png' },
+            { name: '1LSAA1', img: '1LSAA1.png' },
+            { name: '1LSK1', img: '1LSK1.png' },
+            { name: '1LSKK1', img: '1LSKK1.png' },
+            { name: '2LA1', img: '2LA1.png' },
+            { name: '2LK1', img: '2LK1.png' },
+            { name: '2LSA1', img: '2LSA1.png' },
+            { name: '2LSK1', img: '2LSK1.png' },
+            { name: '2LWA1', img: '2LWA1.png' },
+            { name: '2LWA2', img: '2LWA2.png' },
+            { name: '2LWK1', img: '2LWK1.png' },
+            { name: '2LWK2', img: '2LWK2.png' },
+            { name: '2LWSA1', img: '2LWSA1.png' },
+            { name: '2LWSK1', img: '2LWSK1.png' },
+            { name: '4LWA2', img: '4LWA2.png' },
+            { name: '4LWSA1', img: '4LWSA1.png' },
+            { name: '4LWSA2', img: '4LWSA2.png' },
+            { name: '', img: '', empty: true },
+            { name: '', img: '', empty: true }
+        ];
+
+        let activePopupModel = null;
+        let activePopupImage = null;
+
         function toggleMenu() {
             document.getElementById('sideMenu').classList.toggle('active');
             document.getElementById('overlay').classList.toggle('active');
@@ -615,52 +858,33 @@
         }
 
         window.onload = function() {
+            renderChainTypeButtons();
             populateModelSelect();
             checkSearchLimit();
+            bindPopupEvents();
         };
 
         function populateModelSelect() {
-    const select = document.getElementById('searchModel');
-    if (!allSprocketData || !Array.isArray(allSprocketData)) return;
+            const select = document.getElementById('searchModel');
+            if (!select) return;
+            if (!allSprocketData || !Array.isArray(allSprocketData)) return;
 
-    /* [수정] 형번을 낮은 숫자부터 높은 숫자 순으로 정렬 */
-    const models = [...new Set(allSprocketData.map(item => item.model))]
-        .sort((a, b) => {
-            const numA = parseInt(String(a).replace(/\D/g, ''), 10);
-            const numB = parseInt(String(b).replace(/\D/g, ''), 10);
-            return numA - numB;
-        });
+            const models = [...new Set(allSprocketData.map(item => item.model))]
+                .sort((a, b) => {
+                    const numA = parseInt(String(a).replace(/\D/g, ''), 10);
+                    const numB = parseInt(String(b).replace(/\D/g, ''), 10);
+                    return numA - numB;
+                });
 
-    models.forEach(m => {
-        const opt = document.createElement('option');
-        opt.value = m;
-        opt.textContent = m;
-        select.appendChild(opt);
-    });
-}
-
-        function performSearch() {
-            if (!checkSearchLimit()) {
-                alert("체인 검색의 일일 횟수를 초과했습니다.");
-                return;
-            }
-
-            const model = document.getElementById('searchModel').value;
-            const nt = document.getElementById('searchNt').value;
-            const od = document.getElementById('searchOd').value;
-            const pcd = document.getElementById('searchPcd').value;
-
-            let results = allSprocketData;
-            if (model) results = results.filter(d => d.model === model);
-            if (nt) results = results.filter(d => d.nt == nt);
-            if (od) results = results.filter(d => d.od == od);
-            if (pcd) results = results.filter(d => String(d.pitchCircle || d.pcd).includes(pcd));
-
-            displayResults(results);
-
-            const currentCount = getSearchCount();
-            setSearchCount(currentCount + 1);
-            checkSearchLimit();
+            models.forEach(m => {
+                const exists = [...select.options].some(opt => opt.value === m);
+                if (!exists) {
+                    const opt = document.createElement('option');
+                    opt.value = m;
+                    opt.textContent = m;
+                    select.appendChild(opt);
+                }
+            });
         }
 
         function displayResults(results) {
@@ -691,11 +915,123 @@
             area.innerHTML = html;
         }
 
+        function renderChainTypeButtons() {
+            const grid = document.getElementById('chainTypeGrid');
+            if (!grid) return;
+
+            grid.innerHTML = '';
+
+            chainTypeButtons.forEach(item => {
+                if (item.empty) {
+                    const emptyCell = document.createElement('div');
+                    emptyCell.className = 'chain-type-btn empty-slot';
+                    grid.appendChild(emptyCell);
+                    return;
+                }
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'chain-type-btn';
+                btn.dataset.model = item.name;
+                btn.dataset.img = item.img;
+
+                btn.innerHTML = `
+                    <img class="chain-type-thumb" src="../buttons/${item.img}" alt="${item.name}">
+                    <div class="chain-type-name">${item.name}</div>
+                `;
+
+                btn.addEventListener('click', function () {
+                    openChainPopup(item.name, item.img, btn);
+                });
+
+                grid.appendChild(btn);
+            });
+        }
+
+        function openChainPopup(modelName, imgFile, clickedButton) {
+            const grid = document.getElementById('chainTypeGrid');
+            const popupOverlay = document.getElementById('chainPopupOverlay');
+            const popupImg = document.getElementById('chainPopupImg');
+            const popupName = document.getElementById('chainPopupName');
+
+            activePopupModel = modelName;
+            activePopupImage = imgFile;
+
+            document.querySelectorAll('.chain-type-btn').forEach(btn => btn.classList.remove('selected'));
+            clickedButton.classList.add('selected');
+
+            grid.classList.add('popup-active');
+
+            popupImg.src = `../buttons/${imgFile}`;
+            popupImg.alt = modelName;
+            popupName.textContent = modelName;
+
+            popupOverlay.classList.add('active');
+        }
+
+        function closeChainPopup() {
+            const grid = document.getElementById('chainTypeGrid');
+            const popupOverlay = document.getElementById('chainPopupOverlay');
+
+            popupOverlay.classList.remove('active');
+            grid.classList.remove('popup-active');
+            document.querySelectorAll('.chain-type-btn').forEach(btn => btn.classList.remove('selected'));
+
+            activePopupModel = null;
+            activePopupImage = null;
+        }
+
+        function goToChainDetailPage(modelName) {
+            if (!modelName) return;
+
+            const modelSelect = document.getElementById('searchModel');
+            if (modelSelect) {
+                modelSelect.value = modelName;
+            }
+
+            window.location.href = `./chain_detail.html?model=${encodeURIComponent(modelName)}`;
+        }
+
+        function bindPopupEvents() {
+            const popupOverlay = document.getElementById('chainPopupOverlay');
+            const popupCard = document.getElementById('chainPopupCard');
+
+            popupCard.addEventListener('click', function (e) {
+                e.stopPropagation();
+                goToChainDetailPage(activePopupModel);
+            });
+
+            popupOverlay.addEventListener('click', function () {
+                closeChainPopup();
+            });
+
+            popupCard.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') {
+                    goToChainDetailPage(activePopupModel);
+                }
+                if (e.key === 'Escape') {
+                    closeChainPopup();
+                }
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    closeChainPopup();
+                }
+            });
+        }
+
         function clearFields() {
-            document.getElementById('searchModel').selectedIndex = 0;
+            const modelSelect = document.getElementById('searchModel');
+            if (modelSelect) modelSelect.selectedIndex = 0;
+
             document.querySelectorAll('input').forEach(i => i.value = '');
-            /* [수정] 초기화 시에도 문구 없이 RS50 이미지 배경만 다시 표시 */
-            document.getElementById('resultArea').innerHTML = '<div class="placeholder-text"></div>';
+            document.querySelectorAll('.chain-type-btn').forEach(b => b.classList.remove('selected'));
+
+            closeChainPopup();
+
+            document.getElementById('resultArea').innerHTML =
+                '<div class="placeholder-text">버튼을 선택하면 체인 종류를 확인할 수 있습니다.</div>';
         }
 
         function resetSearchLimit() {
