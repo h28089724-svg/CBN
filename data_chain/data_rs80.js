@@ -5,8 +5,8 @@ if (typeof allSprocketData === 'undefined') {
 const RS80_DATA = [
   
     // RS80 시리즈
-   
-    { model: "RS80", nt: 11, od: 102, pitchCircle: 90.16, rootCircle: 74.28, bossDiameter: 60, bossLength: 50, drill: 16 },
+  { model: "RS80", nt: 10, od: 93, pitchCircle: 82.20, rootCircle: 66.32, bossDiameter: 55, bossLength: 50, drill: 16 },
+  { model: "RS80", nt: 11, od: 102, pitchCircle: 90.16, rootCircle: 74.28, bossDiameter: 60, bossLength: 50, drill: 16 },
   { model: "RS80", nt: 12, od: 110, pitchCircle: 98.14, rootCircle: 82.26, bossDiameter: 69, bossLength: 50, drill: 19 },
   { model: "RS80", nt: 13, od: 118, pitchCircle: 106.14, rootCircle: 90.26, bossDiameter: 77, bossLength: 50, drill: 19 },
   { model: "RS80", nt: 14, od: 127, pitchCircle: 114.15, rootCircle: 98.27, bossDiameter: 80, bossLength: 50, drill: 19 },

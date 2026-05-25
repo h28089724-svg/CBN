@@ -423,8 +423,15 @@
         <section class="icon-grid-section" aria-label="앱 아이콘 목록">
             <div class="icon-grid">
                 <button id="btn-chain-sprocket" class="icon-btn" type="button" onclick="handleMenuClick('chainSprocket')" aria-label="체인&스프라켓 검색 열기">
-                    <img class="icon-img" src="./icon/chain-sprocket.png" alt="체인&스프라켓" />
-                    <div class="icon-title">체인&스프라켓</div>
+                    <!-- [수정-체인스프라켓아이콘교체]
+                         체인&스프라켓 메인 버튼 이미지를 기존 ./icon/chain-sprocket.png 에서
+                         조금 전에 만든 앱 아이콘 이미지로 변경했습니다.
+                         사용 위치 기준: C:\CBN\images\icon-512.png
+                         웹 경로 기준: ./images/icon-512.png -->
+                    <img class="icon-img" src="./images/icon-512.png" alt="체인&스프라켓" />
+                    <!-- [수정-체인스프라켓글자삭제]
+                         체인&스프라켓 버튼은 새 아이콘 이미지 안에 의미가 들어가므로
+                         버튼 아래 표시 글자는 제거했습니다. -->
                 </button>
 
                 <button id="btn-bearing" class="icon-btn" type="button" onclick="handleMenuClick('bearing')" aria-label="베어링 열기">
@@ -521,7 +528,11 @@
                 buttonId: "btn-chain-sprocket",
                 status: "enabled",
                 action: () => {
-                    window.location.href = "./HTML/chain.html";
+                    /* [수정-체인스프라켓버튼연결주소]
+                       체인&스프라켓 버튼 클릭 시 기존 내부 ./HTML/chain.html 이동 대신
+                       CSD 배포 페이지로 직접 이동하도록 변경했습니다.
+                       변경 주소: https://h28089724-svg.github.io/CSD/index.html */
+                    window.location.href = "https://h28089724-svg.github.io/CSD/index.html";
                 }
             },
             bearing: {
@@ -634,7 +645,10 @@
             if (currentPath.includes("chain.html")) {
                 window.location.href = "./HTML/sprocket.html";
             } else if (currentPath.includes("sprocket.html")) {
-                window.location.href = "./HTML/chain.html";
+                /* [수정-체인스프라켓버튼연결주소]
+                       체인&스프라켓 버튼 클릭 시 CSD 배포 페이지로 직접 이동합니다.
+                       변경 주소: https://h28089724-svg.github.io/CSD/index.html */
+                    window.location.href = "https://h28089724-svg.github.io/CSD/index.html";
             } else {
                 window.location.href = "./HTML/sprocket.html";
             }
